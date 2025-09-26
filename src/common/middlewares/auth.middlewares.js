@@ -1,6 +1,8 @@
 import MESSAGE from "../../modules/auth/auth.message.js";
 import { JWT_SECRET } from "../configs/environment.js";
 import { throwError } from "../utils/create-error.js";
+import User from './../../modules/user/user.model.js';
+import  jwt  from 'jsonwebtoken';
 
 export const verifyUser = async (req, res, next) => {
     const authHeader = req.headers?.authorization; 
@@ -35,7 +37,7 @@ export const verifyUser = async (req, res, next) => {
     }
 };
 
-export const retrictTo = (allowedRoles) => (req, res, next) => {
+export const restrictTo = (allowedRoles) => (req, res, next) => {
     const userRole = req.user?.role; 
     if(!userRole) {
         return throwError(401, MESSAGE.NOT_AUTHENTICATED)
